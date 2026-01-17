@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Basic Layout</title>
+  <style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #0f172a; /* Deep navy background */
+  }
+
+  header {
+    background-color: #e0f2fe; /* Soft sky blue */
+    text-align: center;
+    padding: 15px;
+    font-weight: bold;
+    margin: 20px;
+    border-radius: 10px;
+    border: none;
+  }
+
+  .container {
+    display: flex;
+    height: 450px;
+  }
+
+  aside {
+    background-color: #f0f9ff; /* Very light blue */
+    width: 25%;
+    padding: 30px;
+    box-sizing: border-box;
+    text-align: center;
+    margin: 10px;
+    border-radius: 12px;
+    color: #1e293b;
+  }
+
+  article {
+    background-color: #f8fafc; /* Soft white */
+    width: 70%;
+    padding: 20px;
+    box-sizing: border-box;
+    text-align: center;
+    margin: 10px;
+    border-radius: 12px;
+    color: #1e293b;
+  }
+
+  .images {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 50px;
+  }
+
+  .images div {
+    background-color: #bae6fd; /* Pastel blue */
+    width: 30%;
+    padding: 50px;
+    text-align: center;
+    margin: 10px;
+    border-radius: 15px;
+    color: #0f172a;
+    font-weight: bold;
+    
+  }
+
+  footer {
+    background-color: #e0f2fe; /* Same as header */
+    text-align: center;
+    padding: 20px;
+    margin: 20px;
+    border-radius: 10px;
+    font-weight: bold;
+  }
+</style>
+
+</head>
+<body>
+
+  <header>Header</header>
+
+  <div class="container">
+    <aside>Aside</aside>
+
+    <article>
+      Article
+      <div class="images">
+        <div>Image</div>
+        <div>Image</div>
+        <div>Image</div>
+      </div>
+    </article>
+  </div>
+
+  <footer>Footer</footer>
+
+</body>
+</html>

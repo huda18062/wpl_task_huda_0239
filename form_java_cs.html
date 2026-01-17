@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shrek Juice Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #e6ffe6;
+        }
+
+        .container {
+            height: calc(100vh - 20px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #68b347;
+            margin: 10px 5px;
+            background-color: #f9fff9;
+        }
+
+        .formcontainer {
+            border: none;
+            height: 100%;
+            width: 50%;
+            margin: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            background: linear-gradient(135deg, #a6f1a6, #7ed957);
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+        }
+
+        .formcontainer h1 {
+            color: #1a531b;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px #fff;
+        }
+
+        form {
+            width: 80%;
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+
+        form .inputt {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 15px;
+        }
+
+        form .inputt label {
+            font-weight: bold;
+            color: #1a531b;
+            margin-bottom: 5px;
+        }
+
+        form .inputt input {
+            padding: 10px;
+            border: 2px solid #7ed957;
+            border-radius: 5px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        form .inputt input:focus {
+            border-color: #3e8e41;
+            background-color: #f0fff0;
+        }
+
+        form .inputt input[type="submit"] {
+            background-color: #3e8e41;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        form .inputt input[type="submit"]:hover {
+            background-color: #2e7031;
+        }
+
+        .tablecontainer {
+            height: 100%;
+            width: 50%;
+            border: 2px solid #7ed957;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            margin: 20px;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        table {
+            width: 85%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        table th,
+        table td {
+            padding: 10px;
+            border: 1px solid #aaa;
+        }
+
+        table th {
+            background-color: #a6f1a6;
+            color: #1a531b;
+        }
+
+        table td {
+            background-color: #f8fff8;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="formcontainer">
+            <h1>🍏 Shrek Juice Form</h1>
+            <form action="#">
+                <div class="inputt">
+                    <label for="First Name">Enter Your First Name</label>
+                    <input type="text" id="First Name" placeholder="First Name">
+                </div>
+                <div class="inputt">
+                    <label for="Last Name">Enter Your Last Name</label>
+                    <input type="text" id="Last Name" placeholder="Last Name">
+                </div>
+                <div class="inputt">
+                    <label for="E-Mail">Enter Your E-Mail</label>
+                    <input type="email" id="E-Mail" placeholder="E-Mail">
+                </div>
+                <div class="inputt">
+                    <label for="Number">Enter Your Number</label>
+                    <input type="number" id="Number" placeholder="Number">
+                </div>
+                <div class="inputt">
+                    <input type="submit" value="Submit">
+                </div>
+            </form>
+        </div>
+
+        <div class="tablecontainer">
+            <h1>Customer Table</h1>
+            <table border="1">
+                <thead>
+                    <th>S.no</th>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>E-Mail</th>
+                    <th>Number</th>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>John</td>
+                        <td>Doe</td>
+                        <td>john@doe.com</td>
+                        <td>1234567890</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const formcontainer = document.querySelector('.formcontainer');
+        const firstname = document.getElementById('First Name');
+        const lastname = document.getElementById('Last Name');
+        const email = document.getElementById('E-Mail');
+        const number = document.getElementById('Number');
+        const tablebody = document.querySelector('tbody');
+
+        formcontainer.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const newRow = document.createElement('tr');
+
+            const snoCell = document.createElement('td');
+            snoCell.textContent = tablebody.rows.length + 1;
+            newRow.appendChild(snoCell);
+
+            const firstNameCell = document.createElement('td');
+            firstNameCell.textContent = firstname.value;
+            newRow.appendChild(firstNameCell);
+
+            const lastNameCell = document.createElement('td');
+            lastNameCell.textContent = lastname.value;
+            newRow.appendChild(lastNameCell);
+
+            const emailCell = document.createElement('td');
+            emailCell.textContent = email.value;
+            newRow.appendChild(emailCell);
+
+            const numberCell = document.createElement('td');
+            numberCell.textContent = number.value;
+            newRow.appendChild(numberCell);
+
+            tablebody.appendChild(newRow);
+
+            firstname.value = '';
+            lastname.value = '';
+            email.value = '';
+            number.value = '';
+        });
+    </script>
+</body>
+
+</html>

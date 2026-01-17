@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Regex Form</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f1f1f1;
+            padding: 30px;
+        }
+        .form-box {
+            width: 500px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        label { font-weight: bold; margin-top: 10px; display: block; }
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+        }
+        .radio, .check { width: auto; }
+        #error { color: red; margin-top: 10px; }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #007bff;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="form-box">
+
+<h2>Registration Form</h2>
+
+<form id="myForm">
+
+    <!-- 1 -->
+    <label>Full Name</label>
+    <input type="text" id="fullname">
+
+    <!-- 2 -->
+    <label>Email</label>
+    <input type="text" id="email">
+
+    <!-- 3 -->
+    <label>Password</label>
+    <input type="password" id="password">
+
+    <!-- 4 -->
+    <label>Phone</label>
+    <input type="text" id="phone">
+
+    <!-- 5 -->
+    <label>Pincode</label>
+    <input type="text" id="pincode">
+
+    <!-- 6 -->
+    <label>Age</label>
+    <input type="number" id="age">
+
+    <!-- 7 -->
+    <label>Date of Birth</label>
+    <input type="date" id="dob">
+
+    <!-- 8 -->
+    <label>Gender</label>
+    <input type="radio" name="gender" class="radio" value="Male"> Male
+    <input type="radio" name="gender" class="radio" value="Female"> Female
+
+    <!-- 9 -->
+    <label>Country</label>
+    <select id="country">
+        <option value="">Select</option>
+        <option>India</option>
+        <option>USA</option>
+    </select>
+
+    <!-- 10 -->
+    <label>State</label>
+    <select id="state">
+        <option value="">Select</option>
+        <option>Maharashtra</option>
+        <option>California</option>
+    </select>
+
+    <!-- 11 -->
+    <label>City</label>
+    <input type="text" id="city">
+
+    <!-- 12 -->
+    <label>Address</label>
+    <textarea id="address"></textarea>
+
+    <!-- 13 -->
+    <label>Education</label>
+    <select id="education">
+        <option value="">Select</option>
+        <option>Bachelor</option>
+        <option>Master</option>
+    </select>
+
+    <!-- 14 -->
+    <label>Skills</label>
+    <input type="checkbox" class="check" name="skills" value="HTML"> HTML
+    <input type="checkbox" class="check" name="skills" value="CSS"> CSS
+    <input type="checkbox" class="check" name="skills" value="JS"> JS
+
+    <!-- 15 -->
+    <label>Upload Profile Pic</label>
+    <input type="file" id="profile">
+
+    <p id="error"></p>
+
+    <button type="submit">Submit</button>
+</form>
+
+</div>
+
+<script>
+// ------------------------------
+// SIMPLE REGEX PATTERNS
+// ------------------------------
+const nameRegex = /^[A-Za-z ]{3,30}$/;
+const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[A-Za-z]{2,}$/;
+const passRegex = /^[A-Za-z0-9@#$%^&+=]{5,16}$/;
+const phoneRegex = /^[0-9]{10}$/;
+const pinRegex = /^[0-9]{4,6}$/;
+const cityRegex = /^[A-Za-z ]{2,20}$/;
+
+// ------------------------------
+// VALIDATION FUNCTION
+// ------------------------------
+function showError(msg) {
+    document.getElementById("error").innerText = msg;
+}
+
+// ------------------------------
+// FORM SUBMIT VALIDATION
+// ------------------------------
+document.getElementById("myForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    let fullname = document.getElementById("fullname").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("password").value.trim();
+    let phone = document.getElementById("phone").value.trim();
+    let pincode = document.getElementById("pincode").value.trim();
+    let age = document.getElementById("age").value;
+    let dob = document.getElementById("dob").value;
+    let gender = document.querySelector("input[name='gender']:checked");
+    let country = document.getElementById("country").value;
+    let state = document.getElementById("state").value;
+    let city = document.getElementById("city").value.trim();
+    let address = document.getElementById("address").value.trim();
+    let education = document.getElementById("education").value;
+    let skills = document.querySelectorAll("input[name='skills']:checked");
+    let profile = document.getElementById("profile").value;
+
+    // FIELD VALIDATIONS USING REGEX
+    if (!nameRegex.test(fullname)) return showError("Enter valid full name (only letters).");
+    if (!emailRegex.test(email)) return showError("Enter valid email.");
+    if (!passRegex.test(password)) return showError("Password should be 5-16 characters.");
+    if (!phoneRegex.test(phone)) return showError("Phone must be 10 digits.");
+    if (!pinRegex.test(pincode)) return showError("Enter valid pincode.");
+    if (age < 1) return showError("Enter valid age.");
+    if (dob === "") return showError("Select date of birth.");
+    if (!gender) return showError("Select gender.");
+    if (country === "") return showError("Select country.");
+    if (state === "") return showError("Select state.");
+    if (!cityRegex.test(city)) return showError("Enter valid city.");
+    if (address.length < 5) return showError("Address too short.");
+    if (education === "") return showError("Select education.");
+    if (skills.length === 0) return showError("Select at least 1 skill.");
+    if (profile === "") return showError("Upload a profile picture.");
+
+    // SUCCESS
+    showError("");
+    alert("Form Submitted Successfully!");
+    document.getElementById("myForm").reset();
+});
+</script>
+
+</body>
+</html>
